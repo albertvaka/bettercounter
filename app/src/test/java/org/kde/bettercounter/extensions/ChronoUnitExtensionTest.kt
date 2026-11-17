@@ -1,14 +1,30 @@
 package org.kde.bettercounter.extensions
 
+import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Test
 import org.kde.bettercounter.FirstHourOfDayTestBase
 import org.kde.bettercounter.persistence.Interval
 import java.time.temporal.ChronoUnit
 import java.util.Calendar
 import java.util.Date
+import java.util.TimeZone
 
 class ChronoUnitExtensionTest : FirstHourOfDayTestBase() {
+
+    private lateinit var originalTimeZone: TimeZone
+
+    @Before
+    fun setTimeZone() {
+        originalTimeZone = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Stockholm"))
+    }
+
+    @After
+    fun restoreTimeZone() {
+        TimeZone.setDefault(originalTimeZone)
+    }
 
     @Test
     fun `millis with less than one second diff`() {
