@@ -59,6 +59,8 @@
     <string name="color_hint">Color %1$d</string>
     <string name="display_interval">Intervalo a mostrar</string>
     <string name="goal">Objetivo</string>
+    <string name="decrease_goal">Reducir objetivo</string>
+    <string name="increase_goal">Aumentar objetivo</string>
     <string name="tutorial_change_graph_interval">Pulsar para cambiar el intervalo de tiempo</string>
     <string name="settings">Ajustes</string>
     <string name="export_settings">Exportación automática</string>

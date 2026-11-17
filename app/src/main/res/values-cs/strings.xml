@@ -59,6 +59,8 @@
     <string name="color_hint">Barva %1$d</string>
     <string name="display_interval">Interval pro zobrazení</string>
     <string name="goal">Cíl</string>
+    <string name="decrease_goal">Snížit cíl</string>
+    <string name="increase_goal">Zvýšit cíl</string>
     <string name="settings">Nastavení</string>
     <string name="export_settings">Automatický export</string>
     <string name="auto_export">Automatický export při změně počítadla</string>

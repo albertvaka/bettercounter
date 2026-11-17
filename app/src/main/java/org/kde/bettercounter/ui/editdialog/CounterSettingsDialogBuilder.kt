@@ -11,6 +11,9 @@ import android.widget.AdapterView
 import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -55,6 +58,20 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
         binding.fakeSpinnerIntervalBox.endIconMode = TextInputLayout.END_ICON_CUSTOM
         binding.fakeSpinnerIntervalBox.endIconDrawable = AppCompatResources.getDrawable(context, com.google.android.material.R.drawable.mtrl_dropdown_arrow)
         binding.fakeSpinnerInterval.isLongClickable = false
+        // Expose the fake spinner to accessibility services as a single dropdown node with
+        // its label and the selected value, instead of an unlabeled box, text field and icon.
+        binding.fakeSpinnerIntervalBox.contentDescription = context.getString(R.string.display_interval)
+        binding.fakeSpinnerIntervalBox.findViewById<View>(com.google.android.material.R.id.text_input_end_icon)
+            ?.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        ViewCompat.setAccessibilityDelegate(binding.fakeSpinnerIntervalBox, object : AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = android.widget.Spinner::class.java.name
+            }
+        })
+        binding.fakeSpinnerInterval.addTextChangedListener {
+            ViewCompat.setStateDescription(binding.fakeSpinnerIntervalBox, it?.toString())
+        }
         binding.spinnerInterval.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View, position: Int, id: Long) {
                 binding.fakeSpinnerInterval.setText(intervalAdapter.getItem(position))

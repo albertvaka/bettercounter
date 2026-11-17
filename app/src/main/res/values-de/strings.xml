@@ -58,6 +58,8 @@
     <string name="color_hint">Farbe %1$d</string>
     <string name="display_interval">Anzeigezeitraum</string>
     <string name="goal">Ziel</string>
+    <string name="decrease_goal">Ziel verringern</string>
+    <string name="increase_goal">Ziel erhöhen</string>
     <string name="tutorial_change_graph_interval">Tippen Sie, um das Zeitintervall zu ändern</string>
     <string name="settings">Einstellungen</string>
     <string name="export_settings">Automatischer Export</string>

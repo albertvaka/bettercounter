@@ -57,6 +57,8 @@
     <string name="display_interval">统计间隔</string>
     <string name="delete_or_reset">删除/重置</string>
     <string name="goal">目标次数</string>
+    <string name="decrease_goal">减少目标次数</string>
+    <string name="increase_goal">增加目标次数</string>
     <string name="tutorial_change_graph_interval">点击可更改时间间隔</string>
     <string name="settings">设置</string>
     <string name="export_settings">自动导出</string>

@@ -58,6 +58,8 @@
     <string name="color_hint">Renk %1$d</string>
     <string name="display_interval">Görüntülenecek aralık</string>
     <string name="goal">Hedef</string>
+    <string name="decrease_goal">Hedefi azalt</string>
+    <string name="increase_goal">Hedefi artır</string>
     <string name="tutorial_change_graph_interval">Zaman aralığını değiştirmek için dokunun</string>
     <string name="settings">Ayarlar</string>
     <string name="export_settings">Otomatik dışa aktarma</string>
