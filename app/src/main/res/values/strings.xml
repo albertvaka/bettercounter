@@ -59,6 +59,8 @@
     <string name="color_hint">Color %1$d</string>
     <string name="display_interval">Interval to display</string>
     <string name="goal">Goal</string>
+    <string name="decrease_goal">Decrease goal</string>
+    <string name="increase_goal">Increase goal</string>
     <string name="settings">Settings</string>
     <string name="export_settings">Auto-export</string>
     <string name="auto_export">Auto-export when a counter changes</string>

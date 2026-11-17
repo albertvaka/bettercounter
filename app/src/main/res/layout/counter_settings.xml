@@ -68,6 +68,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:focusable="false"
+                    android:importantForAccessibility="no"
                     android:textIsSelectable="false"
                     tools:text="Daily"
                     android:importantForAutofill="no"
@@ -79,6 +80,7 @@
                 android:id="@+id/spinnerInterval"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
+                android:importantForAccessibility="no"
                 android:visibility="invisible" />
 
         </LinearLayout>
@@ -97,6 +99,8 @@
             app:startIconDrawable="@drawable/ic_minusone"
             app:endIconDrawable="@drawable/ic_plusone"
             app:endIconMode="custom"
+            app:startIconContentDescription="@string/decrease_goal"
+            app:endIconContentDescription="@string/increase_goal"
             app:boxStrokeWidthFocused="1dp"
             app:boxStrokeWidth="1dp"
             app:boxStrokeColor="@color/outlinebox"
