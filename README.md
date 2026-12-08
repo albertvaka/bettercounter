@@ -13,6 +13,10 @@
 - From [F-Droid](https://f-droid.org/vi/packages/org.kde.bettercounter/)
 - From the [Play Store](https://play.google.com/store/apps/details?id=org.kde.bettercounter)
 
+### Donate
+
+If you like the app and have enough money to donate some, you can do it here: https://github.com/sponsors/albertvaka
+
 ### Features
 
 - Records the date and time of each individual counter increase.
