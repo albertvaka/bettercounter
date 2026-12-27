@@ -265,10 +265,15 @@ class MainActivity : AppCompatActivity() {
 
     fun showChangeGraphIntervalTutorial(onDismissListener: SimpleTooltip.OnDismissListener? = null) {
         val adapter = binding.charts.adapter ?: return
-        binding.charts.scrollToPosition(adapter.itemCount - 1)
-        val holder = binding.charts.findViewHolderForAdapterPosition(adapter.itemCount - 1) as ChartHolder
-        holder.showChangeGraphIntervalTutorial(onDismissListener)
-        viewModel.setTutorialShown(Tutorial.CHANGE_GRAPH_INTERVAL)
+        val lastPosition = adapter.itemCount - 1
+        binding.charts.scrollToPosition(lastPosition)
+        // The scroll happens on the next layout pass, the ViewHolder might not exist until then
+        binding.charts.post {
+            // If there's still no holder, the tutorial stays as not shown so we will retry the next time the sheet expands
+            val holder = binding.charts.findViewHolderForAdapterPosition(lastPosition) as? ChartHolder ?: return@post
+            holder.showChangeGraphIntervalTutorial(onDismissListener)
+            viewModel.setTutorialShown(Tutorial.CHANGE_GRAPH_INTERVAL)
+        }
     }
 
     val activityLauncherWithCountersRefresh = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -308,19 +313,22 @@ class MainActivity : AppCompatActivity() {
                     Snackbar.make(binding.recycler, getString(R.string.no_counters), Snackbar.LENGTH_LONG).show()
                 } else {
                     binding.recycler.scrollToPosition(0)
-                    val holder = binding.recycler.findViewHolderForAdapterPosition(0) as EntryViewHolder
-                    entryViewAdapter.showDragTutorial(holder) {
-                        entryViewAdapter.showPickDateTutorial(holder) {
-                            viewModel.unsetTutorialShown(Tutorial.CHANGE_GRAPH_INTERVAL)
-                            if (sheetBehavior.state == BottomSheetBehavior.STATE_EXPANDED) {
-                                // Re-trigger the tutorial on the selected counter
-                                showChangeGraphIntervalTutorial()
-                            } else {
-                                // Select the first counter
-                                val firstCounterName = viewModel.getCounterList().firstOrNull()
-                                    ?: return@showPickDateTutorial
-                                val counter = viewModel.getCounterSummary(firstCounterName).value
-                                entryViewAdapter.selectCounter(counter)
+                    // The scroll happens on the next layout pass, the ViewHolder might not exist until then
+                    binding.recycler.post {
+                        val holder = binding.recycler.findViewHolderForAdapterPosition(0) as? EntryViewHolder ?: return@post
+                        entryViewAdapter.showDragTutorial(holder) {
+                            entryViewAdapter.showPickDateTutorial(holder) {
+                                viewModel.unsetTutorialShown(Tutorial.CHANGE_GRAPH_INTERVAL)
+                                if (sheetBehavior.state == BottomSheetBehavior.STATE_EXPANDED) {
+                                    // Re-trigger the tutorial on the selected counter
+                                    showChangeGraphIntervalTutorial()
+                                } else {
+                                    // Select the first counter
+                                    val firstCounterName = viewModel.getCounterList().firstOrNull()
+                                        ?: return@showPickDateTutorial
+                                    val counter = viewModel.getCounterSummary(firstCounterName).value
+                                    entryViewAdapter.selectCounter(counter)
+                                }
                             }
                         }
                     }
