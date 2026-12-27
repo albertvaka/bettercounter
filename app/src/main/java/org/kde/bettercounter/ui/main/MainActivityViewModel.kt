@@ -75,7 +75,7 @@ class MainActivityViewModel(val application: Application) {
                         observer.onInitialCountersLoaded()
                     }
                     initialized = true
-                    WidgetProvider.refreshWidgets(application)
+                    WidgetProvider.refreshAllWidgets(application)
                 }
             }
             // Start updating counters every hour
@@ -179,7 +179,7 @@ class MainActivityViewModel(val application: Application) {
             mutex.withLock {
                 summaryMap[name]?.value = repo.getCounterSummary(name)
             }
-            WidgetProvider.refreshWidgets(application)
+            WidgetProvider.refreshAllWidgets(application)
         }
     }
 
@@ -324,7 +324,7 @@ class MainActivityViewModel(val application: Application) {
                         }
                     }
                     progressCallback(namesToImport.size, 1)
-                    WidgetProvider.refreshWidgets(application)
+                    WidgetProvider.refreshAllWidgets(application)
                 } catch (e: Exception) {
                     e.printStackTrace()
                     progressCallback(namesToImport.size, -1)

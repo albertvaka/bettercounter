@@ -70,7 +70,7 @@ class WidgetProvider : AppWidgetProvider() {
                 scheduleHourlyUpdate(context)
             }
             ACTION_HOURLY_UPDATE -> {
-                refreshWidgets(context)
+                refreshAllWidgets(context)
                 scheduleHourlyUpdate(context) // Schedule next update, we don't use repeating alarms for precision
             }
         }
@@ -113,7 +113,7 @@ class WidgetProvider : AppWidgetProvider() {
             return getAllWidgetIds(context).toList().mapNotNull { WidgetViewModel.loadWidgetCounterNamePref(context, it) }
         }
 
-        fun refreshWidgets(context: Context) {
+        fun refreshAllWidgets(context: Context) {
             val widgetIds = getAllWidgetIds(context)
             if (widgetIds.isEmpty()) return
             Log.d(TAG, "refreshing all widgets")
@@ -124,20 +124,23 @@ class WidgetProvider : AppWidgetProvider() {
         }
 
         fun refreshWidget(context: Context, counterName: String) {
-            val widgetIds = getAllWidgetIds(context)
-            for (widgetId in widgetIds) {
-                if (counterName == WidgetViewModel.loadWidgetCounterNamePref(context, widgetId)) {
-                    Log.d(TAG, "refreshing widget $counterName")
-                    return refreshWidget(context, widgetId)
-                }
+            val widgetIds = getAllWidgetIds(context).filter {
+                counterName == WidgetViewModel.loadWidgetCounterNamePref(context, it)
             }
+            Log.d(TAG, "refreshing ${widgetIds.size} widget(s) for $counterName")
+            if (widgetIds.isEmpty()) return
+            refreshWidgets(context, widgetIds.toIntArray())
         }
 
         fun refreshWidget(context: Context, widgetId: Int) {
             Log.d(TAG, "refreshing widget $widgetId")
+            refreshWidgets(context, intArrayOf(widgetId))
+        }
+
+        private fun refreshWidgets(context: Context, widgetIds: IntArray) {
             val intent = Intent(context, WidgetProvider::class.java)
             intent.action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-            intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, intArrayOf(widgetId))
+            intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, widgetIds)
             context.sendBroadcast(intent)
         }
 
