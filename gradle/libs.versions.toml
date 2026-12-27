@@ -1,7 +1,7 @@
 [versions]
-androidGradlePlugin = "9.4.1"
+androidGradlePlugin = "9.5.3"
 kotlin = "2.3.10"
-ksp = "2.3.12"
+ksp = "2.3.14"
 recyclerview = "1.4.0"
 appcompat = "1.8.0"
 material = "1.14.0"
