@@ -122,11 +122,7 @@ class MainActivityViewModel(val application: Application) {
             mutex.withLock {
                 summaryMap[name]?.value = repo.getCounterSummary(name)
             }
-            try {
-                WidgetProvider.refreshWidget(application, name)
-            } catch (e: NoSuchElementException) {
-                Log.w(TAG, e)
-            }
+            WidgetProvider.refreshWidget(application, name)
             exporter.autoExportIfEnabled()
         }
     }

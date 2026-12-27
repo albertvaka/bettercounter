@@ -57,21 +57,16 @@ class WidgetViewModel(val application: Application) {
             }
         }
 
-        fun loadWidgetCounterNamePref(context: Context, appWidgetId: Int): String {
+        /** Returns null if the widget hasn't been configured yet, or if the app data was cleared */
+        fun loadWidgetCounterNamePref(context: Context, appWidgetId: Int): String? {
             val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             return prefs.getString(PREF_PREFIX_KEY + appWidgetId, null)
-                ?: throw NoSuchElementException("Counter preference not found for widget id: $appWidgetId")
         }
 
         fun deleteWidgetCounterNamePref(context: Context, appWidgetId: Int) {
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit {
                 remove(PREF_PREFIX_KEY + appWidgetId)
             }
-        }
-
-        fun existsWidgetCounterNamePref(context: Context, appWidgetId: Int): Boolean {
-            val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            return prefs.contains(PREF_PREFIX_KEY + appWidgetId)
         }
     }
 }

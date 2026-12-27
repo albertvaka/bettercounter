@@ -56,11 +56,11 @@ class WidgetProvider : AppWidgetProvider() {
                     Log.e(TAG, "No widget id extra set")
                     return
                 }
-                if (!WidgetViewModel.existsWidgetCounterNamePref(context, appWidgetId)) {
+                val counterName = WidgetViewModel.loadWidgetCounterNamePref(context, appWidgetId)
+                if (counterName == null) {
                     Log.e(TAG, "Counter doesn't exist")
                     return
                 }
-                val counterName = WidgetViewModel.loadWidgetCounterNamePref(context, appWidgetId)
 
                 val application = (context.applicationContext as BetterApplication)
                 val viewModel = WidgetViewModel(application)
@@ -110,7 +110,7 @@ class WidgetProvider : AppWidgetProvider() {
         }
 
         fun getAllWidgetCounterNames(context: Context): List<String> {
-            return getAllWidgetIds(context).map { WidgetViewModel.loadWidgetCounterNamePref(context, it) }
+            return getAllWidgetIds(context).toList().mapNotNull { WidgetViewModel.loadWidgetCounterNamePref(context, it) }
         }
 
         fun refreshWidgets(context: Context) {
@@ -172,7 +172,8 @@ class WidgetProvider : AppWidgetProvider() {
         ) {
             Log.d(TAG, "updateAppWidget called for widget $appWidgetId")
 
-            if (!WidgetViewModel.existsWidgetCounterNamePref(context, appWidgetId)) {
+            val counterName = WidgetViewModel.loadWidgetCounterNamePref(context, appWidgetId)
+            if (counterName == null) {
                 // This gets called right after placing the widget even if it hasn't been configured yet.
                 // In that case we can't do anything. This is useful for reconfigurable widgets, which don't
                 // require an initial configuration dialog. Our widget isn't reconfigurable though.
@@ -180,7 +181,6 @@ class WidgetProvider : AppWidgetProvider() {
                 return
             }
 
-            val counterName = WidgetViewModel.loadWidgetCounterNamePref(context, appWidgetId)
             Log.d(TAG, "Updating widget for counter: $counterName")
 
             val views = RemoteViews(BuildConfig.APPLICATION_ID, R.layout.widget)
