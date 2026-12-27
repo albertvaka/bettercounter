@@ -25,8 +25,8 @@ android {
         applicationId = "org.kde.bettercounter"
         minSdk = 23
         targetSdk = 37
-        versionCode = 60300
-        versionName = "6.3.0"
+        versionCode = 60301
+        versionName = "6.3.1"
 
         javaCompileOptions {
             annotationProcessorOptions {
